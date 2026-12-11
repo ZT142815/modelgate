@@ -1,0 +1,32 @@
+{
+  "name": "modelgate",
+  "version": "2.0.0",
+  "description": "Production-grade Local Desktop & Web AI Gateway for OpenAI Codex (/v1/responses), Claude Code (/v1/messages), and OpenAI clients with 12-way protocol translation, exact 5D token & official model pricing quota breaker, OAuth2 PKCE auto-refresh, and one-click client takeover.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:web": "vite build",
+    "build": "npm run build:server && npm run build:web",
+    "start": "node dist-server/index.js",
+    "desktop": "npm run build && electron .",
+    "test:e2e": "tsx tests/e2e.test.ts"
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "^32.2.5",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
